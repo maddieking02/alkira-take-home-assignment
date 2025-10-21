@@ -1,0 +1,1 @@
+# alkira-take-home-assignment
