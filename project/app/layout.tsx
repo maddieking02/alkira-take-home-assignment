@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import "../styles/globals.css";
+import AuthContext from "@/components/AuthContext";
+import Header from "@/components/Header";
+import "@/styles/globals.css";
 
 export const metadata: Metadata = {
   title: "Alkira Take Home Exercise",
@@ -17,9 +19,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '1.5rem' }}>
-          {children}
-        </main>
+        <Header />
+        <AuthContext>
+          <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+            <main style={{ flex: 1 }} className="container">
+              {children}
+            </main>
+            <footer className="container footer">
+              Built for the Alkira take-home exercise • Mock OTP flow
+            </footer>
+          </div>
+        </AuthContext>
       </body>
     </html>
   );

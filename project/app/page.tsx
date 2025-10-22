@@ -1,9 +1,16 @@
-"use client";
-
 export default function Home() {
   return (
-    <main style={{ padding: "2rem", maxWidth: "600px", margin: "0 auto" }}>
-      <h1 style={{ textAlign: "center" }}>Home</h1>
-    </main>
+    <section className="hero flex-center">
+      <aside style={{ alignSelf: "start" }}>
+        <div className="card flex-center column" style={{ width: 420 }}>
+          <h3 style={{ marginTop: 0 }}>Get started</h3>
+          <p className="text-secondary">Create an account quickly to preview the OTP flow.</p>
+          <div className="flex-center column" style={{ marginTop: 12, width: 200 }}>
+            <a className="btn btn-primary" href="/signup" style={{ width: "100%", textAlign: "center" }}>Create account</a>
+            <a className="btn btn-white" href="/login" style={{ width: "100%", textAlign: "center", marginTop: 8 }}>Sign in</a>
+          </div>
+        </div>
+      </aside>
+    </section>
   );
 }
