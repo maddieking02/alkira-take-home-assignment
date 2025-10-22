@@ -102,3 +102,23 @@ body{
   text-align: center;
   padding-bottom: 40px;
 }
+
+.form {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.input {
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid #e6e9ef;
+  font-size:16px;
+  background:transparent;
+}
+
+.input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(14,165,233,0.12);
+  border-color: var(--accent);
+}
