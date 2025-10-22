@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { validateEmail, validatePassword } from "@/utils/validators";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -10,6 +11,7 @@ export default function Signup() {
   const { loginWithOtp } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [debugOtp, setDebugOtp] = useState("");
@@ -73,14 +75,80 @@ export default function Signup() {
                 placeholder="Email"
                 disabled={loading}
               />
-              <input
-                value={password}
-                onChange={e=>setPassword(e.target.value)}
-                className="input"
-                type="password"
-                placeholder="Password"
-                disabled={loading}
-              />
+
+              {/* Password input with eye icon */}
+              <div style={{ position: "relative", width: "100%" }}>
+                <input
+                  value={password}
+                  onChange={e=>setPassword(e.target.value)}
+                  className="input"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  disabled={loading}
+                  style={{
+                    paddingRight: "40px",
+                    width: "100%",
+                    boxSizing: "border-box"
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  style={{
+                    position: "absolute",
+                    right: "12px",
+                    top: "50%",
+                    transform: "translateY(-50%)",
+                    background: "none",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: "2px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    zIndex: 10
+                  }}
+                  disabled={loading}
+                >
+                  <Image
+                    src="/show-password.png"
+                    alt={showPassword ? "Hide password" : "Show password"}
+                    width={16}
+                    height={8}
+                    style={{
+                      opacity: showPassword ? 0.5 : 1,
+                      filter: showPassword ? "grayscale(100%)" : "none"
+                    }}
+                  />
+                </button>
+              </div>
+              <div style={{
+                fontSize: "14px",
+                color: "#6b7280",
+                marginTop: "8px",
+                marginBottom: "4px"
+              }}>
+                <div style={{ fontWeight: "500", marginBottom: "4px" }}>Password requirements:</div>
+                <ul style={{
+                  margin: 0,
+                  paddingLeft: "16px",
+                  listStyle: "disc"
+                }}>
+                  <li style={{
+                    marginBottom: "2px"
+                  }}>
+                    At least 6 characters
+                  </li>
+                  <li style={{
+                    marginBottom: "2px"
+                  }}>
+                    One uppercase letter (recommended)
+                  </li>
+                  <li>
+                    One number (recommended)
+                  </li>
+                </ul>
+              </div>
             </>
           ) : (
             <>
@@ -137,11 +205,6 @@ export default function Signup() {
           >
             Back to Email & Password
           </button>
-        )}
-        {!otpSent && (
-          <div style={{ marginTop: 12 }} className="text-secondary">
-            Already have an account? <a href="/login">Sign in</a>
-          </div>
         )}
       </div>
     </div>

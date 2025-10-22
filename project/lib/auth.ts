@@ -29,7 +29,7 @@ function verifyOtpForEmail(email: string, code: string): boolean {
 }
 
 function roleFromEmail(email: string): "readonly" | "readwrite" {
-  if (email.includes("admin") || email.includes("readwrite")) {
+  if (email.includes("admin")) {
     return "readwrite";
   }
   return "readonly";

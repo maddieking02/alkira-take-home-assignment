@@ -44,7 +44,7 @@ export default function Dashboard() {
             <strong>Email:</strong> {user.email}
           </p>
           <p style={{ margin: "4px 0" }}>
-            <strong>Access Level:</strong> {user.role === "readwrite" ? "Full Access" : "Read Only"}
+            <strong>Access Level:</strong> {user.role === "readwrite" ? "Read/write user" : "Read-only user"}
           </p>
         </div>
         <button
