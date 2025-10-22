@@ -16,18 +16,38 @@ export default function Signup() {
   const [otpSent, setOtpSent] = useState(false);
   const [debugOtp, setDebugOtp] = useState("");
   const [error, setError] = useState<string|null>(null);
+  const [emailError, setEmailError] = useState<string|null>(null);
+  const [passwordError, setPasswordError] = useState<string|null>(null);
   const [loading, setLoading] = useState(false);
+
+  const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+    if (emailError) setEmailError(null);
+  };
+
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(e.target.value);
+    if (passwordError) setPasswordError(null);
+  };
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setEmailError(null);
+    setPasswordError(null);
 
-    if (!validateEmail(email)) return setError("Enter a valid email");
-    if (!validatePassword(password)) return setError("Password must be 6+ characters");
+    if (!validateEmail(email)) {
+      setEmailError("Please enter a valid email");
+      return;
+    }
+
+    if (!validatePassword(password)) {
+      setPasswordError("Password must be at least 6 characters");
+      return;
+    }
 
     try {
       setLoading(true);
-
       if (!otpSent) {
         const result = await loginWithOtp(email);
         if (result.success && result.step === "otp-sent") {
@@ -68,29 +88,50 @@ export default function Signup() {
         >
           {!otpSent ? (
             <>
-              <input
-                value={email}
-                onChange={e=>setEmail(e.target.value)}
-                className="input"
-                placeholder="Email"
-                disabled={loading}
-              />
-
-              {/* Password input with eye icon */}
-              <div style={{ position: "relative", width: "100%" }}>
+              <div style={{ width: "100%" }}>
                 <input
-                  value={password}
-                  onChange={e=>setPassword(e.target.value)}
+                  value={email}
+                  onChange={handleEmailChange}
                   className="input"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Password"
+                  placeholder="Email"
                   disabled={loading}
                   style={{
-                    paddingRight: "40px",
                     width: "100%",
-                    boxSizing: "border-box"
+                    boxSizing: "border-box",
+                    borderColor: emailError ? "#ef4444" : undefined,
+                    borderWidth: emailError ? "2px" : undefined,
+                    outline: emailError ? "none" : undefined
                   }}
                 />
+                {emailError && (
+                  <div style={{
+                    color: "#ef4444",
+                    fontSize: "14px",
+                    marginTop: "4px",
+                    marginLeft: "2px"
+                  }}>
+                    {emailError}
+                  </div>
+                )}
+              </div>
+              <div>
+                <div style={{ position: "relative", width: "100%" }}>
+                  <input
+                    value={password}
+                    onChange={handlePasswordChange}
+                    className="input"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Password"
+                    disabled={loading}
+                    style={{
+                      paddingRight: "40px",
+                      width: "100%",
+                      boxSizing: "border-box",
+                      borderColor: passwordError ? "#ef4444" : undefined,
+                      borderWidth: passwordError ? "2px" : undefined,
+                      outline: passwordError ? "none" : undefined
+                    }}
+                  />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
@@ -121,6 +162,17 @@ export default function Signup() {
                     }}
                   />
                 </button>
+                </div>
+                {passwordError && (
+                  <div style={{
+                    color: "#ef4444",
+                    fontSize: "14px",
+                    marginTop: "4px",
+                    marginLeft: "2px"
+                  }}>
+                    {passwordError}
+                  </div>
+                )}
               </div>
               <div style={{
                 fontSize: "14px",
