@@ -3,5 +3,10 @@ export function validateEmail(v: string) {
 }
 
 export function validatePassword(p: string) {
-  return typeof p === "string" && p.length >= 6;
+  if (typeof p !== "string" || p.length < 6) {
+    return false;
+  }
+  const hasUppercase = /[A-Z]/.test(p);
+  const hasNumber = /[0-9]/.test(p);
+  return hasUppercase && hasNumber;
 }

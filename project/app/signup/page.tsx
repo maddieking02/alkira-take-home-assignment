@@ -42,7 +42,7 @@ export default function Signup() {
     }
 
     if (!validatePassword(password)) {
-      setPasswordError("Password must be at least 6 characters");
+      setPasswordError("Password must be at least 6 characters with one uppercase letter and one number");
       return;
     }
 
@@ -194,10 +194,10 @@ export default function Signup() {
                   <li style={{
                     marginBottom: "2px"
                   }}>
-                    One uppercase letter (recommended)
+                    At least one uppercase letter
                   </li>
                   <li>
-                    One number (recommended)
+                    At least one number
                   </li>
                 </ul>
               </div>

@@ -14,7 +14,7 @@ describe('Signup', () => {
     // check password requirements
     cy.contains('Password requirements:').should('be.visible')
     cy.contains('At least 6 characters').should('be.visible')
-    cy.contains('One uppercase letter').should('be.visible')
-    cy.contains('One number').should('be.visible')
+    cy.contains('At least one uppercase letter').should('be.visible')
+    cy.contains('At least one number').should('be.visible')
   })
 })
